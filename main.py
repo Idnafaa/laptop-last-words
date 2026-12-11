@@ -7,7 +7,7 @@ import sys
 DYING_WORDS = "I kept 47 tabs alive for you. This is how you repay me?"
 
 
-def where_to_write():
+def pick_output_folder():
     """Pick the output folder: harness variable first, /output last."""
     for key in ("MAKEFUN_OUTPUT_DIR", "OUTPUT_DIR"):
         folder = os.environ.get(key)
@@ -17,7 +17,7 @@ def where_to_write():
 
 
 def main(argv=None):
-    folder = where_to_write()
+    folder = pick_output_folder()
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as handle:
