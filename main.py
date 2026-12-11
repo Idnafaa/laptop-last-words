@@ -1,25 +1,29 @@
-"""Write a dying laptop's last words to the grader's output folder."""
+"""A dying laptop's last words, written out for the grader."""
 
 import os
-
-LAST_WORDS = "I kept 47 tabs alive for you. This is how you repay me?"
-DEFAULT_OUTPUT = "/output"
+import sys
 
 
-def output_folder():
-    for name in ("MAKEFUN_OUTPUT_DIR", "OUTPUT_DIR"):
-        value = os.environ.get(name)
-        if value:
-            return value
-    return DEFAULT_OUTPUT
+DYING_WORDS = "I kept 47 tabs alive for you. This is how you repay me?"
 
 
-def main():
-    folder = output_folder()
+def where_to_write():
+    """Pick the output folder: harness variable first, /output last."""
+    for key in ("MAKEFUN_OUTPUT_DIR", "OUTPUT_DIR"):
+        folder = os.environ.get(key)
+        if folder:
+            return folder
+    return "/output"
+
+
+def main(argv=None):
+    folder = where_to_write()
     os.makedirs(folder, exist_ok=True)
-    with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LAST_WORDS)
+    path = os.path.join(folder, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="") as handle:
+        handle.write(DYING_WORDS)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
